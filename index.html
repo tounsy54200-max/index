@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SCPI">
+<meta name="theme-color" content="#07080E">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAFJUlEQVR4nO3dy29VVRTH8V1iQh3gP+FrYHFs4sAXmrTOjNHEiBRojd7WRCcQQRMSLBosGkcQWqCoMaEQh5AgPhP/BuPrn2ACs8PgmmCgv5Z91z537b34fnKHJ2uvc/Jzr30fxYntkzsSsJFt3g2gXoQDEuGARDggEQ5IhAMS4YBEOCARDkiEAxLhgEQ4IBEOSIQDEuGARDggEQ5IhAMS4YBEOCARDkiEAxLhgEQ4IBEOSIQDEuGARDggEQ5IhAMS4YBEOCARDkiEAxLhgEQ4IBEOSIQDEuGA9IB3A9Kv5/d6tzA+z+w5593CBiZq+0dqf1mb9W7B07Oza94t3FZXOH4+t8e7BX/P7T3v3cJ/agkHsbhDDRGpIhw/nX3Lu4UaPb/va98G/MPx45ndvg3U7IX93ziuzltZSM47x7XVNx1Xb8KuuW+9lvYMx7UVknFPds375MPzQ7AudY6rY0uu4egIR9XcDqRXT7/htXRzvJ6V287BtlE/wgGJzzkgtbdzTL97oWwn43Tl5OveLWTw2zm6UV5NJyMNkz3SjbtwC0eXutzX9KDtZAxNDy6McO8urfqFI9PMYN2r1eJmBuu5t+/SZxsH0pcXLnq3UFgTd9TegTSM+p9Aq+G4eeN6qU6GJh98qNcl7q5POHr0w2q/P08vWP/FuRp/XL6lVneOIhVi17fz2znsT6bvZ9t6fTO/ncP8bPp+9996fTvGStj6doyVuPXNGCth69uxc8Stb8bOEba+HQfSsPXtGCtx65sxVsLWt2OshK1vx1iJW9+s1bFy9zfgW1o/PpN1/SYdvnbgct7aBzbolrGijf/J5K7IzuG18Pj/u8ldkQNpwwfSvlfkQMpYKXd9rtqzwVgpd30uxopk/4Hx91++2uuKm1z/3bGXskq98sElfmCcg885as9Gy2Ol9W2fsaKxc9SeDXaOuPXtWj2QFqkQu74dYyVufTPGStj6duwcceubceYIW9+OsRK2vh1jJW59M8ZK2Pp2jJWw9e0YK3Hrm7FzhK1vx84Rt74ZB9Kw9e1aHSsj/N3KyuGns67fpMP5pd+zSs0t8XcrWfiBce3ZaHms9L0iY6XVsTKGFXm3wlgpd32u2rPBzlHu+lzsHJrtydy8cX3tSN4fjxTcOU4dfCqr0uyRqxu8vao9Gy0fSFs/MHIglfj4nLGi8fF57dlgrMStb8dYCVvfjrESt74ZO0fY+nbsHHHrm3EgDVvfjrEStr4dYyVufTPGStj6dg3/T4ff+ey3gtXe/+rOL8bK1m9RqzvHCL8hrW0Jdg6p/kfTt/qfwDbvBu7JF+896d1CYU3ckVs4ukwnFnd6tVrcicWdubfv0qdfOFKX+1penPLqtqDlxakR7t2lVb+x0o3yWl5oOx/LC1Oj3biL9g6knw+eKNvJONV/CP2/Ng6kcNHezoGxIRyQ3MbKwVN/eC3dHK9n5fndCptH5VzDUf+X1ve3ie2TOxyX//Ttxx1Xb8KHp//0Wto5HCmlY/OP+TZQs0MrfzmuzucckPx3jpTS0tyj3i3U6PDq374NVBGOlNIn+x/xbqEuH535x7uFasIxRERSHbEYqiscKaWj+x72bsHTx2f/9W7hturCgXrwbgUS4YBEOCARDkiEAxLhgEQ4IBEOSIQDEuGARDggEQ5IhAMS4YBEOCARDkiEAxLhgEQ4IBEOSIQDEuGARDggEQ5IhAMS4YBEOCARDkiEAxLhgEQ4IBEOSIQDEuGARDggEQ5IhAMS4YBEOCDdAlsu2o1BGmZzAAAAAElFTkSuQmCC">
+<title>SCPI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+/* Fonds */
+--bg:#07080D;--bg2:#0A0C14;--card:#0F1119;--card2:#13161F;--card3:#181C28;
+/* Bordures */
+--b0:#1A1E2E;--b1:#1F243A;--b2:#252B42;
+/* Texte */
+--t1:#F0F2FF;--t2:#7B88A8;--t3:#363F58;--t4:#1E2438;
+/* Accent unique : or champagne — sobre et premium */
+--acc:#C8A96E;--acc2:#A8894E;--accbg:rgba(200,169,110,.08);
+/* Sémantiques — couleurs atténuées, pas criardes */
+--grn:#34C47A;--grnbg:rgba(52,196,122,.10);
+--red:#E05555;--redbg:rgba(224,85,85,.10);
+--blu:#4E7FD4;--blubg:rgba(78,127,212,.10);
+--pur:#9B70D4;--purbg:rgba(155,112,212,.10);
+--tel:#3ABFCF;--telbg:rgba(58,191,207,.10);
+--amb:#D4954A;--ambbg:rgba(212,149,74,.10);
+/* Rayons */
+--r1:18px;--r2:13px;--r3:9px;--r4:8px;
+/* Safe areas */
+--sat:env(safe-area-inset-top,44px);--sab:env(safe-area-inset-bottom,34px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+html,body{height:100%;background:var(--bg);color:var(--t1);font-family:'Outfit',sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+.app{display:flex;flex-direction:column;height:100dvh;max-width:430px;margin:0 auto}
+.st{height:var(--sat);background:var(--bg2);flex-shrink:0}
+.hdr{background:rgba(10,12,20,.96);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-bottom:1px solid var(--b0);padding:12px 20px 11px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;gap:12px}
+.hdr-l{display:flex;align-items:center;gap:11px}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#8A6A30,#C8A96E);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;box-shadow:0 2px 12px rgba(200,169,110,.20)}
+.hdr-name{font-size:15px;font-weight:600;color:var(--t1);letter-spacing:-.1px}
+.hdr-pg{font-size:9px;color:var(--t3);margin-top:2px;font-weight:500;letter-spacing:.02em;transition:color .4s}
+.hdr-r{text-align:right}
+.hdr-dt{font-size:10px;color:var(--t3);font-weight:400}
+.hdr-sv{font-size:9px;color:var(--grn);margin-top:3px;opacity:0;transition:opacity .5s}
+.hdr-sv.on{opacity:1}
+.content{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.page{display:none;padding:14px 16px 32px}
+.page.active{display:block;animation:fu .28s cubic-bezier(.22,1,.36,1)}
+@keyframes fu{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:none}}
+.sec{font-size:9px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--t3);padding:0 4px;margin:22px 0 8px;font-family:'Outfit',sans-serif}
+.sec:first-child{margin-top:2px}
+.card{background:var(--card);border:1px solid var(--b0);border-radius:var(--r1);overflow:hidden;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.3),0 0 0 0px rgba(200,169,110,0)}
+.row{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--b0);min-height:52px;gap:14px}
+.row:last-child{border-bottom:none}
+.rl{font-size:12px;color:var(--t2);flex:1;line-height:1.4}
+.rl small{display:block;font-size:10px;color:var(--t3);margin-top:2px}
+.rv{font-size:13px;font-weight:500;color:var(--t1);white-space:nowrap;text-align:right}
+.rv.ca{color:var(--acc)}.rv.cb{color:var(--blu)}.rv.cg{color:var(--grn)}.rv.cr{color:var(--red)}.rv.cm{color:var(--amb)}.rv.ct{color:var(--tel)}.rv.cp{color:var(--pur)}.rv.lg{font-size:16px;font-weight:700}
+.ig{display:flex;align-items:center;background:var(--card2);border:1px solid var(--b2);border-radius:var(--r3);padding:0 10px;gap:4px;min-width:112px;transition:border-color .2s,box-shadow .2s}
+.ig:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px rgba(200,169,110,.10)}
+.ig input{background:none;border:none;outline:none;color:var(--blu);font-family:'DM Mono',monospace;font-size:14px;font-weight:500;text-align:right;width:72px;padding:9px 0;-moz-appearance:textfield}
+.ig input::-webkit-inner-spin-button,.ig input::-webkit-outer-spin-button{-webkit-appearance:none}
+.iu{font-size:10px;color:var(--t3);white-space:nowrap;user-select:none}
+/* ── DASHBOARD APPLE HEALTH STYLE ── */
+.top-panel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.tp-card{background:var(--card);border:1px solid var(--b1);border-radius:var(--r1);padding:18px;position:relative;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.25)}
+.tp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1.5px}
+.tp-card.cf::before{background:linear-gradient(90deg,transparent,var(--red),transparent)}
+.tp-card.cf.pos::before{background:linear-gradient(90deg,transparent,var(--grn),transparent)}
+.tp-card.cap::before{background:linear-gradient(90deg,transparent,var(--acc),transparent)}
+.tp-lbl{font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:10px}
+.tp-val{font-size:26px;font-weight:700;letter-spacing:-.5px;line-height:1}
+.tp-val.pos{color:var(--grn)}.tp-val.neg{color:var(--red)}.tp-val.acc{color:var(--acc)}
+.tp-sub{font-size:10px;color:var(--t3);margin-top:6px}
+/* Section Health style */
+.ah-section{background:var(--card);border:1px solid var(--b0);border-radius:var(--r1);margin-bottom:10px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+.ah-section-title{font-size:9px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--t3);padding:14px 18px 8px;font-family:'Outfit',sans-serif}
+.ah-row{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--b0);min-height:48px;gap:12px;position:relative}
+.ah-row:last-child{border-bottom:none}
+.ah-row::after{content:''}
+.ah-lbl{font-size:12px;color:var(--t2);flex:1}
+.ah-lbl small{display:block;font-size:10px;color:var(--t3);margin-top:1px}
+.ah-val{font-size:13px;font-weight:600;color:var(--t1);white-space:nowrap}
+.ah-val.cg{color:var(--grn)}.ah-val.cp{color:var(--pur)}.ah-val.ct{color:var(--tel)}.ah-val.ca{color:var(--acc)}
+/* Barre objectif inline */
+.ah-prog-row{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--b0);gap:14px}
+.ah-prog-row:last-child{border-bottom:none}
+.ah-prog-left{flex:1;min-width:0}
+.ah-prog-lbl{font-size:12px;color:var(--t2);margin-bottom:5px}
+.ah-prog-track{height:5px;background:var(--card2);border-radius:99px;overflow:hidden}
+.ah-prog-fill{height:100%;border-radius:99px;transition:width .8s cubic-bezier(.4,0,.2,1)}
+.ah-prog-right{text-align:right;flex-shrink:0}
+.ah-prog-pct{font-size:13px;font-weight:700}
+.ah-prog-sub{font-size:9px;color:var(--t3);margin-top:2px}
+.ah-prog-row::after{content:''}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;font-size:10px;font-weight:600}
+.badge.g{background:var(--grnbg);color:var(--grn)}.badge.r{background:var(--redbg);color:var(--red)}.badge.a{background:var(--ambbg);color:var(--amb)}
+.shd{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;-webkit-user-select:none;transition:background .12s}
+.shd:active{background:var(--card2)}
+.sdot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.si{flex:1;min-width:0}.snom{font-size:13px;font-weight:600;color:var(--t1)}.slm{font-size:11px;color:var(--grn);margin-top:3px}
+.sr{text-align:right;flex-shrink:0}.scap{font-size:15px;font-weight:700;color:var(--acc)}.spds{font-size:9px;color:var(--t3);margin-top:3px}
+.schev{font-size:11px;color:var(--t3);transition:transform .25s;flex-shrink:0}.schev.o{transform:rotate(180deg)}
+.sbody{max-height:0;overflow:hidden;transition:max-height .3s cubic-bezier(.4,0,.2,1)}.sbody.o{max-height:260px;border-top:1px solid var(--b0)}
+.solde-banner{background:linear-gradient(135deg,#0A2A18,#061A0E);border:1px solid #1A5C30;border-radius:var(--r2);padding:13px 16px;margin-bottom:10px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--grn);font-weight:500}
+.save-btn{width:100%;padding:15px;border:none;border-radius:var(--r2);font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;cursor:pointer;letter-spacing:.02em;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s}
+.save-btn.active{background:var(--acc);color:#07080E;box-shadow:0 4px 16px rgba(200,169,110,.25)}
+.save-btn.active:active{opacity:.8;transform:scale(.98)}
+.save-btn.saved{background:var(--card2);color:var(--t3);cursor:default;border:1px solid var(--b1);box-shadow:none}
+.save-ts{text-align:center;margin-top:7px;font-size:10px;color:var(--t3)}
+.info{background:var(--card2);border:1px solid var(--b0);border-radius:var(--r2);padding:13px 15px;font-size:11px;color:var(--t3);line-height:1.65;margin-bottom:10px}
+.info strong{color:var(--t2)}
+.toast{position:fixed;top:calc(var(--sat) + 58px);left:50%;transform:translateX(-50%) scale(.9);background:var(--grn);color:#07080E;padding:8px 18px;border-radius:99px;font-size:11px;font-weight:700;opacity:0;transition:all .25s;z-index:999;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%) scale(1)}
+.tabbar{background:rgba(10,12,22,.93);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);border-top:1px solid var(--b0);display:flex;padding-bottom:var(--sab);flex-shrink:0}
+.tbtn{flex:1;padding:8px 4px 6px;background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;color:var(--t3);font-family:'Outfit',sans-serif;font-size:9px;font-weight:500;transition:color .15s}
+.tbtn.on{color:var(--acc)}
+.tico{width:30px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:9px;font-size:16px;transition:background .15s}
+.tbtn.on .tico{background:var(--accbg)}
+.scpi-item{background:var(--card);border:1px solid var(--b0);border-radius:var(--r1);margin-bottom:10px;overflow:hidden}</style>
+</head>
+<body>
+<div class="app">
+<div class="st"></div>
+<header class="hdr">
+  <div class="hdr-l">
+    <div class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#07080D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M3 9h6"/><path d="M3 15h6"/><path d="M15 9h3"/><path d="M15 15h3"/></svg></div>
+    <div><div class="hdr-name">Mes SCPI</div><div class="hdr-pg" id="hdr-pg" style="color:var(--t3)">● Prêt</div></div>
+  </div>
+  <div class="hdr-r">
+    <div class="hdr-dt" id="hdr-dt"></div>
+    <div class="hdr-sv" id="hdr-sv">✓ Sauvegardé</div>
+  </div>
+</header>
+<div class="content" id="content">
+
+<div class="page active" id="p-dash">
+
+  <!-- ① DOUBLE PANEL : CF net + Capital -->
+  <div class="top-panel">
+    <div class="tp-card cf" id="d-cfn-card">
+      <div class="tp-lbl">Cashflow net</div>
+      <div class="tp-val" id="d-cfn">—</div>
+      <div class="tp-sub" style="margin-top:8px">mensualité <span id="d-mens-lbl">—</span> €</div>
+      <div class="tp-sub" id="d-cf-context" style="margin-top:4px;font-size:9px;opacity:.7">Phase de constitution</div>
+    </div>
+    <div class="tp-card cap">
+      <div class="tp-lbl">Capital investi</div>
+      <div class="tp-val acc" id="d-cap">—</div>
+      <div class="tp-sub">rendement <span id="d-rend">—</span></div>
+      <div class="tp-sub" style="margin-top:2px">TMI <span id="d-tmi-lbl">—</span>% · PS 17.2%</div>
+    </div>
+  </div>
+
+  <!-- ② REVENUS — Apple Health style -->
+  <div class="ah-section">
+    <div class="ah-section-title">Revenus</div>
+    <div class="ah-row">
+      <span class="ah-lbl">Loyers nets / mois<small>Après fiscalité France + étranger net</small></span>
+      <span class="ah-val cg" id="d-lmn">—</span>
+    </div>
+    <div class="ah-row">
+      <span class="ah-lbl">Loyers nets / an</span>
+      <span class="ah-val cp" id="d-lna">—</span>
+    </div>
+  </div>
+
+  <!-- ③ OBJECTIFS — barres de progression -->
+  <div class="ah-section">
+    <div class="ah-section-title">Objectifs</div>
+    <div class="ah-prog-row">
+      <div class="ah-prog-left">
+        <div class="ah-prog-lbl">Capital · <span id="d-inv">—</span> sur <span id="d-cib">—</span></div>
+        <div class="ah-prog-track">
+          <div class="ah-prog-fill" id="d-bar" style="width:0%;background:var(--acc)"></div>
+        </div>
+      </div>
+      <div class="ah-prog-right">
+        <div class="ah-prog-pct" style="color:var(--acc)" id="d-pct">0%</div>
+        <div class="ah-prog-sub" id="d-tps">—</div>
+      </div>
+    </div>
+    <div class="ah-prog-row">
+      <div class="ah-prog-left">
+        <div class="ah-prog-lbl">Loyers · <span id="d-lmn2">—</span> sur <span id="d-obj">—</span></div>
+        <div class="ah-prog-track">
+          <div class="ah-prog-fill" id="d-obj-bar" style="width:0%;background:var(--pur)"></div>
+        </div>
+      </div>
+      <div class="ah-prog-right">
+        <div class="ah-prog-pct" style="color:var(--pur)" id="d-obj-pct">0%</div>
+        <div class="ah-prog-sub" id="d-obj-sub">—</div>
+      </div>
+    </div>
+    <div class="ah-row">
+      <span class="ah-lbl">Statut objectif loyers</span>
+      <span id="d-obj-status">—</span>
+    </div>
+    <div class="ah-row">
+      <span class="ah-lbl">Capital restant à investir</span>
+      <span class="ah-val" id="d-rest" style="color:var(--amb)">—</span>
+    </div>
+  </div>
+
+  <!-- ④ FISCALITÉ -->
+  <div class="ah-section">
+    <div class="ah-section-title">Répartition géographique</div>
+    <div class="ah-row">
+      <span class="ah-lbl">Part France<small>TMI <span id="d-tmi-lbl2">—</span>% + PS 17.2%</small></span>
+      <span class="ah-val cp" id="d-pfr2">—</span>
+    </div>
+    <div class="ah-row">
+      <span class="ah-lbl">Part Étranger<small>Déjà net à la source</small></span>
+      <span class="ah-val ct" id="d-peth">—</span>
+    </div>
+  </div>
+
+</div>
+
+<div class="page" id="p-scpi">
+  <div id="scpi-list"></div>
+  <div class="sec">Récapitulatif</div>
+  <div class="card">
+    <div class="row"><span class="rl">Capital total</span><span class="rv ca lg" id="s-cap">—</span></div>
+    <div class="row"><span class="rl">Rendement pondéré</span><span class="rv ct" id="s-rend">—</span></div>
+    <div class="row"><span class="rl">Loyers bruts / mois</span><span class="rv cg" id="s-lmb">—</span></div>
+    <div class="row"><span class="rl">Loyers bruts / an</span><span class="rv cg" id="s-lba">—</span></div>
+    <div class="row"><span class="rl">Loyers nets / mois<small>TMI+PS France · net étranger direct</small></span><span class="rv cp" id="s-lmn">—</span></div>
+    <div class="row"><span class="rl">Loyers nets / an</span><span class="rv cp" id="s-lna">—</span></div>
+  </div>
+</div>
+
+<div class="page" id="p-credit">
+  <div class="sec">Mon crédit</div>
+  <div class="card">
+    <div class="row"><span class="rl">Capital emprunté</span><span class="rv cb" id="cr-cap">—</span></div>
+    <div class="row"><span class="rl">Taux annuel</span><span class="rv cb" id="cr-taux">—</span></div>
+    <div class="row"><span class="rl">Mensualité fixe</span><span class="rv cb" id="cr-mens">—</span></div>
+    <div class="row"><span class="rl">Durée totale</span><span class="rv cb" id="cr-duree">—</span></div>
+    <div class="row"><span class="rl">Total contractuel</span><span class="rv cb" id="cr-total">—</span></div>
+    <div class="row"><span class="rl">Coût du crédit<small>Intérêts calculés dynamiquement</small></span><span class="rv cr" id="cr-cout">—</span></div>
+  </div>
+  <div class="sec">Remboursement anticipé</div>
+  <div class="card">
+    <div class="row"><span class="rl">Montant remboursé<small>Cumul total à ce jour</small></span><div class="ig"><input type="number" id="i-remb" value="0" min="0" inputmode="numeric" oninput="onInput()"><span class="iu">€</span></div></div>
+    <div class="row"><span class="rl">Capital restant dû</span><span class="rv cr" id="cr-caprs">—</span></div>
+    <div class="row"><span class="rl">Coût restant<small>Intérêts futurs estimés</small></span><span class="rv cr" id="cr-coutrs">—</span></div>
+    <div class="row"><span class="rl">Durée restante estimée</span><span class="rv cm" id="cr-durrs">—</span></div>
+    <div class="row"><span class="rl">Temps gagné</span><span class="rv cg" id="cr-gagn">—</span></div>
+    <div class="row"><span class="rl">Intérêts économisés</span><span class="rv cg lg" id="cr-ieco">—</span></div>
+  </div>
+  <div id="cr-solde-wrap" style="display:none"><div class="solde-banner">✓ Crédit soldé — vous récupérez <strong id="cr-lib">—</strong> / mois</div></div>
+  <div class="sec">Si crédit soldé</div>
+  <div class="card">
+    <div class="row"><span class="rl">Cashflow net sans mensualité</span><span class="rv cg" id="cr-cfsolde">—</span></div>
+    <div class="row"><span class="rl">Gain mensuel vs maintenant</span><span class="rv cg" id="cr-gain">—</span></div>
+  </div>
+</div>
+
+<div class="page" id="p-reglages">
+  <div class="sec">Objectifs financiers</div>
+  <div class="card">
+    <div class="row"><span class="rl">Loyers nets visés / mois</span><div class="ig"><input type="number" id="i-obj" value="1500" min="0" max="100000" inputmode="numeric" oninput="onInput()"><span class="iu">€</span></div></div>
+    <div class="row"><span class="rl">Capital cible</span><div class="ig"><input type="number" id="i-cible" value="280000" min="0" max="50000000" inputmode="numeric" oninput="onInput()"><span class="iu">€</span></div></div>
+    <div class="row"><span class="rl">Apport mensuel</span><div class="ig"><input type="number" id="i-apport" value="2500" min="0" max="100000" inputmode="numeric" oninput="onInput()"><span class="iu">€</span></div></div>
+    <div class="row"><span class="rl">Ma TMI<small>Tranche marginale d'imposition</small></span><div class="ig"><input type="number" id="i-tmi" value="11" min="0" max="55" step="0.1" inputmode="decimal" oninput="onInput()"><span class="iu">%</span></div></div>
+  </div>
+  <div class="sec">Crédit immobilier</div>
+  <div class="card">
+    <div class="row"><span class="rl">Capital emprunté</span><div class="ig"><input type="number" id="i-capc" value="50000" min="0" max="10000000" inputmode="numeric" oninput="onInput()"><span class="iu">€</span></div></div>
+    <div class="row"><span class="rl">Taux annuel</span><div class="ig"><input type="number" id="i-taux" value="5.09" min="0" max="20" step="0.01" inputmode="decimal" oninput="onInput()"><span class="iu">%</span></div></div>
+    <div class="row"><span class="rl">Mensualité fixe</span><div class="ig"><input type="number" id="i-mens" value="340" min="0" max="50000" inputmode="numeric" oninput="onInput()"><span class="iu">€</span></div></div>
+    <div class="row"><span class="rl">Durée totale<small>Informatif — la durée réelle est recalculée</small></span><div class="ig"><input type="number" id="i-duree" value="20" min="1" max="35" step="1" inputmode="numeric" oninput="onInput()"><span class="iu">ans</span></div></div>
+    <div class="row"><span class="rl">Total contractuel<small>Informatif — n'influence pas les calculs</small></span><div class="ig"><input type="number" id="i-total" value="81574" min="0" max="10000000" inputmode="numeric" oninput="onInput()"><span class="iu">€</span></div></div>
+  </div>
+  <div class="sec">Fiscalité</div>
+  <div class="card">
+    <div class="row"><span class="rl">Part France des loyers<small>À vérifier chaque trimestre</small></span><div class="ig"><input type="number" id="i-pfr" value="8.92" min="0" max="100" step="0.01" inputmode="decimal" oninput="onInput()"><span class="iu">%</span></div></div>
+    <div class="row"><span class="rl">Part Étranger (calculée)</span><span class="rv ct" id="r-peth">—</span></div>
+  </div>
+  <div class="sec">Mes SCPI</div>
+  <div id="scpi-inputs"></div>
+  <button class="save-btn" id="add-scpi-btn" onclick="addScpi()" style="background:var(--accbg);color:var(--acc);border:1.5px dashed var(--acc2);box-shadow:none;margin-bottom:10px">
+    <span style="font-size:16px">+</span> Ajouter une SCPI
+  </button>
+  <div class="sec">Sauvegarde</div>
+  <div style="margin-bottom:10px">
+    <button class="save-btn active" id="save-btn" onclick="manualSave()">
+      <span id="save-icon" style="font-size:18px">💾</span>
+      <span id="save-txt">Sauvegarder maintenant</span>
+    </button>
+    <div class="save-ts" id="save-ts">Jamais sauvegardé</div>
+  </div>
+  <div class="info"><strong>🔒 Sauvegarde persistante</strong><br>Vos données sont sauvegardées dans le stockage de Claude.ai — elles persistent entre les sessions même si vous fermez l'application.</div>
+  <div class="info"><strong>ℹ️ Fiscalité étrangère</strong><br>Les loyers hors France sont déjà nets de fiscalité. Seule la part France est soumise à votre TMI + prélèvements sociaux 17.2%.</div>
+  <div class="sec">Export</div>
+  <button class="save-btn" onclick="exportData()" style="background:var(--card2);color:var(--t2);border:1px solid var(--b2);box-shadow:none;margin-bottom:10px">
+    <span style="font-size:16px">↓</span> Copier mes données (texte)
+  </button>
+  <div class="info">Copie un récapitulatif complet de votre portefeuille (texte) dans le presse-papier — pratique pour l'envoyer à votre comptable ou le sauvegarder ailleurs.</div>
+</div>
+
+</div>
+<nav class="tabbar" role="tablist">
+  <button class="tbtn on" id="tb-dash" onclick="nav('dash')" aria-label="Dashboard" role="tab" aria-selected="true">
+    <div class="tico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+    Dashboard
+  </button>
+  <button class="tbtn" id="tb-scpi" onclick="nav('scpi')" aria-label="Portefeuille SCPI" role="tab" aria-selected="false">
+    <div class="tico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+    SCPI
+  </button>
+  <button class="tbtn" id="tb-credit" onclick="nav('credit')" aria-label="Financement et crédit" role="tab" aria-selected="false">
+    <div class="tico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+    Financement
+  </button>
+  <button class="tbtn" id="tb-reglages" onclick="nav('reglages')" aria-label="Réglages" role="tab" aria-selected="false">
+    <div class="tico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+    Réglages
+  </button>
+</nav>
+</div>
+<div class="toast" id="toast-el"></div>
+
+<!-- Modal de confirmation custom (remplace confirm() natif, peu fiable en PWA standalone) -->
+<div id="confirm-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;align-items:center;justify-content:center;padding:24px">
+  <div style="background:var(--card);border:1px solid var(--b1);border-radius:var(--r1);padding:22px 20px;max-width:340px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.4)">
+    <div id="confirm-msg" style="font-size:14px;color:var(--t1);line-height:1.5;margin-bottom:18px;font-family:'Outfit',sans-serif"></div>
+    <div style="display:flex;gap:8px">
+      <button onclick="confirmCancel()" style="flex:1;padding:12px;background:var(--card2);color:var(--t2);border:1px solid var(--b1);border-radius:var(--r3);font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;cursor:pointer">Annuler</button>
+      <button onclick="confirmOk()" style="flex:1;padding:12px;background:var(--red);color:#fff;border:none;border-radius:var(--r3);font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;cursor:pointer">Supprimer</button>
+    </div>
+  </div>
+</div>
+<script>
+'use strict';
+let S={obj:1500,cible:280000,apport:2500,tmi:11,capc:50000,taux:5.09,mens:340,duree:20,total:81574,pfr:8.92,remb:0,scpi:[{nom:'EDR Europa',parts:100,prix:202,rend:6.3},{nom:'Iroko Zen',parts:99,prix:204,rend:6.3},{nom:'Comète',parts:40,prix:250,rend:6.3},{nom:'Iroko Atlas',parts:35,prix:200,rend:6.3}]};
+let _unsaved=false;
+// ═══════════════════════════════════════════
+// SAUVEGARDE — 100% synchrone, GitHub Pages compatible
+// localStorage (principal) + sessionStorage (backup)
+// ═══════════════════════════════════════════
+const STORE_KEY = 'scpi_gh_v1';
+const STORE_TS  = 'scpi_gh_ts';
+
+function updateSaveTs(ts){
+  const el=$('save-ts');if(!el||!ts)return;
+  const d=new Date(ts);
+  el.textContent='Sauvegardé le '+d.toLocaleDateString('fr-FR')+
+    ' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+}
+
+function saveState(){
+  const data=JSON.stringify(S);
+  const ts=new Date().toISOString();
+  // localStorage — persistant entre sessions (GitHub Pages)
+  try{ localStorage.setItem(STORE_KEY,data); localStorage.setItem(STORE_TS,ts); }catch(e){}
+  // sessionStorage — backup pendant la session
+  try{ sessionStorage.setItem(STORE_KEY,data); }catch(e){}
+  updateSaveTs(ts);
+  const sv=$('hdr-sv');
+  if(sv){ sv.classList.add('on'); setTimeout(()=>sv.classList.remove('on'),2500); }
+}
+
+function loadState(){
+  let data=null;
+  // 1. localStorage (persistant — source principale)
+  try{ const d=localStorage.getItem(STORE_KEY); if(d) data=d; }catch(e){}
+  // 2. sessionStorage (fallback si localStorage indispo)
+  if(!data){ try{ const d=sessionStorage.getItem(STORE_KEY); if(d) data=d; }catch(e){} }
+  if(data){
+    try{
+      const p=JSON.parse(data);
+      if(p&&p.scpi&&Array.isArray(p.scpi)) S=p;
+      else if(p) Object.assign(S,p);
+    }catch(e){}
+  }
+  try{ const ts=localStorage.getItem(STORE_TS); if(ts) updateSaveTs(ts); }catch(e){}
+}
+
+function markUnsaved(){if(_unsaved)return;_unsaved=true;const btn=$('save-btn');if(!btn)return;btn.className='save-btn active';$('save-icon').textContent='💾';$('save-txt').textContent='Sauvegarder maintenant';}
+function markSaved(){_unsaved=false;const btn=$('save-btn');if(!btn)return;btn.className='save-btn saved';$('save-icon').textContent='✓';$('save-txt').textContent='Données sauvegardées';}
+function manualSave(){if(!_unsaved)return;readInputs();saveState();markSaved();showToast('✓ Données sauvegardées');}
+
+// ═══════════════════════════════════════════
+// HISTORIQUE DES SNAPSHOTS
+function exportData(){
+  readInputs();
+  const sorted=[...S.scpi].sort((a,b)=>(b.parts*b.prix)-(a.parts*a.prix));
+  const caps=sorted.map(s=>s.parts*s.prix);
+  const lms=sorted.map(s=>s.parts*s.prix*s.rend/100/12);
+  const capTot=caps.reduce((a,b)=>a+b,0);
+  const lmTot=lms.reduce((a,b)=>a+b,0);
+  const rendP=capTot>0?sorted.reduce((a,s)=>a+s.parts*s.prix*s.rend,0)/capTot:0;
+  const pfrF=S.pfr/100;
+  const lmNet=lmTot*(pfrF*(1-S.tmi/100-0.172)+(1-pfrF));
+  const cfNet=lmNet-S.mens;
+  const date=new Date().toLocaleDateString('fr-FR');
+  let txt='RÉCAPITULATIF SCPI — '+date+'\n';
+  txt+='='.repeat(40)+'\n\n';
+  txt+='PORTEFEUILLE\n';
+  sorted.forEach((s,i)=>{
+    txt+='- '+s.nom+' : '+s.parts+' parts × '+EUR(s.prix)+' = '+EUR(caps[i])+' (rend. '+PCT(s.rend)+')\n';
+  });
+  txt+='\nCapital total : '+EUR(capTot)+'\n';
+  txt+='Rendement pondéré : '+PCT(rendP)+'\n';
+  txt+='Loyers bruts/mois : '+EUR(lmTot)+'\n';
+  txt+='Loyers nets/mois : '+EUR(lmNet)+'\n';
+  txt+='Cashflow net/mois : '+cfFmt(cfNet)+' (mensualité '+EUR(S.mens)+')\n\n';
+  txt+='OBJECTIFS\n';
+  txt+='Capital cible : '+EUR(S.cible)+' ('+PCT(S.cible>0?capTot/S.cible*100:0)+' atteint)\n';
+  txt+='Loyers visés : '+EUR(S.obj)+'/mois ('+PCT(S.obj>0?Math.min(1,lmNet/S.obj)*100:0)+' atteint)\n\n';
+  txt+='CRÉDIT\n';
+  txt+='Capital emprunté : '+EUR(S.capc)+' à '+PCT(S.taux)+' sur '+S.duree+' ans\n';
+  txt+='Remboursement anticipé cumulé : '+EUR(S.remb)+'\n';
+  txt+='\nGénéré par l\'app SCPI';
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(()=>showToast('✓ Copié dans le presse-papier')).catch(()=>fallbackCopy(txt));
+  }else{
+    fallbackCopy(txt);
+  }
+}
+function fallbackCopy(txt){
+  const ta=document.createElement('textarea');
+  ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');showToast('✓ Copié dans le presse-papier');}
+  catch(e){showToast('Impossible de copier');}
+  document.body.removeChild(ta);
+}
+const EUR=n=>isFinite(n)?new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n):'—';
+const PCT=(n,d=1)=>isFinite(n)?n.toFixed(d)+' %':'—';
+const YRS=n=>(isFinite(n)&&n>0)?n.toFixed(1)+' ans':'—';
+const cfFmt=n=>isFinite(n)?(n>=0?'+':'')+EUR(n):'—';
+const $=id=>document.getElementById(id);
+// Échappement HTML — sécurité contre l'injection via le nom de SCPI (champ texte libre)
+function escHtml(str){
+  return String(str).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+// Parsing numérique tolérant à la virgule décimale française (5,09 -> 5.09)
+function parseNum(v){
+  if(typeof v!=='string')return parseFloat(v)||0;
+  return parseFloat(v.replace(',','.'))||0;
+}
+function setEl(id,val,cls){const el=$(id);if(!el)return;el.textContent=val;if(cls!==undefined){['ca','cb','cg','cr','cm','ct','cp','lg','pos','neg'].forEach(c=>el.classList.remove(c));if(cls)cls.split(' ').filter(Boolean).forEach(c=>el.classList.add(c));}}
+function readInputs(){const map={obj:'i-obj',cible:'i-cible',apport:'i-apport',tmi:'i-tmi',capc:'i-capc',taux:'i-taux',mens:'i-mens',duree:'i-duree',total:'i-total',pfr:'i-pfr',remb:'i-remb'};Object.entries(map).forEach(([k,id])=>{const el=$(id);if(!el)return;let v=parseNum(el.value);const min=el.hasAttribute('min')?parseFloat(el.min):null;const max=el.hasAttribute('max')?parseFloat(el.max):null;if(min!==null&&v<min)v=min;if(max!==null&&v>max)v=max;S[k]=v;if(document.activeElement!==el)el.value=v;});S.scpi.forEach((s,i)=>{const nomEl=$('si'+i+'-nom');if(nomEl){const v=nomEl.value.trim();s.nom=v||s.nom;}['parts','prix','rend'].forEach(f=>{const el=$('si'+i+'-'+f);if(el)s[f]=Math.max(0,parseNum(el.value));});});}
+function compute(){
+  readInputs();
+  const sorted=[...S.scpi].sort((a,b)=>(b.parts*b.prix)-(a.parts*a.prix));
+  const caps=sorted.map(s=>s.parts*s.prix),lms=sorted.map(s=>s.parts*s.prix*s.rend/100/12);
+  const capTot=caps.reduce((a,b)=>a+b,0),lmTot=lms.reduce((a,b)=>a+b,0);
+  const rendP=capTot>0?sorted.reduce((a,s)=>a+s.parts*s.prix*s.rend,0)/capTot:0;
+  const pfrF=S.pfr/100,lmNet=lmTot*(pfrF*(1-S.tmi/100-0.172)+(1-pfrF));
+  const cfBrut=lmTot-S.mens,cfNet=lmNet-S.mens;
+  const avCap=S.cible>0?capTot/S.cible:0,restCap=Math.max(0,S.cible-capTot);
+  const tMois=S.apport>0?Math.ceil(restCap/S.apport):0;
+  const avObj=S.obj>0?Math.min(1,lmNet/S.obj):0,objOk=lmNet>=S.obj;
+  const k=S.taux/100/12;let ni=0;
+  if(k>0&&S.mens>0&&S.capc*k<S.mens)ni=-Math.log(1-S.capc*k/S.mens)/Math.log(1+k);
+  const coutReel=ni>0?S.mens*ni-S.capc:0;
+  const capRs=Math.max(0,S.capc-S.remb),solde=capRs<=0;let nr=0;
+  if(!solde&&k>0&&S.mens>0&&capRs*k<S.mens)nr=-Math.log(1-capRs*k/S.mens)/Math.log(1+k);
+  const coutRest=solde?0:(nr>0?S.mens*nr-capRs:0);
+  const ansGagnes=(ni-nr)/12,intEco=Math.max(0,coutReel-coutRest);
+  const cfnEl=$('d-cfn');if(cfnEl){cfnEl.textContent=cfFmt(cfNet);cfnEl.className='tp-val '+(cfNet>=0?'pos':'neg');}
+
+  setEl('d-mens-lbl',S.mens);setEl('d-tmi-lbl',S.tmi);
+   // couleur dynamique
+  setEl('d-lmn2',EUR(lmNet)); // d-lmn2 = loyers nets dans barre objectifs
+  setEl('d-cap',EUR(capTot));setEl('d-rend',PCT(rendP));setEl('d-lmn',EUR(lmNet));setEl('d-lna',EUR(lmNet*12));
+  setEl('d-pct',PCT(avCap*100,1));
+  const barEl=$('d-bar');if(barEl)barEl.style.width=Math.min(100,avCap*100).toFixed(2)+'%';
+  setEl('d-inv',EUR(capTot));setEl('d-cib',EUR(S.cible));setEl('d-rest',EUR(restCap));setEl('d-tps',tMois>0?tMois+' mois':'—');
+  setEl('d-obj',EUR(S.obj));setEl('d-obj-pct',PCT(avObj*100,1));
+  const objBar=$('d-obj-bar');if(objBar)objBar.style.width=(avObj*100).toFixed(2)+'%';
+  const objSt=$('d-obj-status');if(objSt)objSt.innerHTML=objOk?'<span class="badge g">✓ Objectif atteint</span>':'<span class="badge a">Il manque '+EUR(S.obj-lmNet)+'/mois</span>';
+  setEl('d-pfr2',PCT(S.pfr));setEl('d-peth',PCT(100-S.pfr));
+  setEl('d-tmi-lbl2',S.tmi);
+  setEl('d-obj-sub', objOk ? 'Atteint ✓' : '-'+EUR(S.obj-lmNet));
+  // Couleur dynamique cashflow card
+  const cfCard=$('d-cfn-card');
+  if(cfCard){cfCard.className='tp-card cf'+(cfNet>=0?' pos':'');}
+  const cfCtx=$('d-cf-context');
+  if(cfCtx){cfCtx.textContent=cfNet>=0?'Cashflow positif ✓':'Phase de constitution';}
+  setEl('s-cap',EUR(capTot));setEl('s-rend',PCT(rendP));setEl('s-lmb',EUR(lmTot));setEl('s-lba',EUR(lmTot*12));setEl('s-lmn',EUR(lmNet));setEl('s-lna',EUR(lmNet*12));
+  buildScpiList(sorted,caps,lms,capTot);
+  setEl('cr-cap',EUR(S.capc));setEl('cr-taux',PCT(S.taux));setEl('cr-mens',EUR(S.mens));setEl('cr-duree',YRS(S.duree));setEl('cr-total',EUR(S.total));setEl('cr-cout',EUR(coutReel));
+  setEl('cr-caprs',EUR(capRs));setEl('cr-coutrs',EUR(coutRest));setEl('cr-durrs',solde?'Soldé ✓':YRS(nr/12));
+  setEl('cr-gagn',S.remb>0&&!solde?ansGagnes.toFixed(1)+' ans':'—');
+  setEl('cr-ieco',S.remb>0?EUR(intEco):'—');
+  setEl('cr-lib',EUR(S.mens));setEl('cr-cfsolde',EUR(lmNet));setEl('cr-gain',EUR(S.mens));
+  const soldBan=$('cr-solde-wrap');if(soldBan)soldBan.style.display=solde?'block':'none';
+  setEl('r-peth',PCT(100-S.pfr));
+  updateScpiInputCaps();
+}
+const COLORS=['#C8A96E','#1ECFEF','#F06060','#B57BF0'];
+function buildScpiList(sorted,caps,lms,capTot){
+  const c=$('scpi-list');if(!c)return;
+  const open={};c.querySelectorAll('.sbody').forEach(b=>{if(b.classList.contains('o'))open[b.dataset.nom]=true;});
+  c.innerHTML='';
+  sorted.forEach((s,i)=>{
+    const cap=caps[i],lm=lms[i],pds=capTot>0?(cap/capTot*100).toFixed(1)+'%':'—',o=open[s.nom]?'o':'';
+    const d=document.createElement('div');d.className='scpi-item';
+    d.innerHTML='<div class="shd" onclick="toggleScpi(this)"><div class="sdot" style="background:'+COLORS[i%4]+'"></div><div class="si"><div class="snom">'+escHtml(s.nom)+'</div><div class="slm">'+EUR(lm)+' / mois</div></div><div class="sr"><div class="scap">'+EUR(cap)+'</div><div class="spds">'+pds+' du portefeuille</div></div><span class="schev '+o+'">▾</span></div><div class="sbody '+o+'" data-nom="'+escHtml(s.nom)+'"><div class="row"><span class="rl">Nb de parts</span><span class="rv cb">'+s.parts+' parts</span></div><div class="row"><span class="rl">Prix de la part</span><span class="rv cb">'+EUR(s.prix)+'</span></div><div class="row"><span class="rl">Rendement DVM</span><span class="rv ct">'+PCT(s.rend)+'</span></div><div class="row"><span class="rl">Loyers bruts / an</span><span class="rv cg">'+EUR(lm*12)+'</span></div><div class="row"><span class="rl">Poids portefeuille</span><span class="rv">'+pds+'</span></div></div>';
+    c.appendChild(d);
+  });
+}
+function toggleScpi(hd){const b=hd.nextElementSibling,ch=hd.querySelector('.schev');if(!b)return;const o=b.classList.toggle('o');if(ch)ch.classList.toggle('o',o);}
+function buildScpiInputs(){
+  const c=$('scpi-inputs');if(!c)return;
+  const cur=parseInt(c.dataset.count||'-1');
+  if(cur===S.scpi.length && document.activeElement && document.activeElement.id && document.activeElement.id.startsWith('si'))return;
+  c.innerHTML='';
+  c.dataset.count=S.scpi.length;
+  S.scpi.forEach((s,i)=>{
+    const d=document.createElement('div');d.className='card';d.style.marginBottom='10px';
+    const delBtn=S.scpi.length>1?'<button onclick="removeScpi('+i+')" style="background:none;border:none;color:var(--red);font-size:11px;font-weight:600;cursor:pointer;padding:4px 8px" aria-label="Supprimer '+escHtml(s.nom)+'">Supprimer</button>':'';
+    d.innerHTML='<div class="row" style="background:var(--card2);gap:10px"><div style="display:flex;align-items:center;gap:8px;flex:1;min-width:0"><div style="width:8px;height:8px;border-radius:50%;background:'+COLORS[i%4]+';flex-shrink:0"></div><input type="text" id="si'+i+'-nom" value="'+escHtml(s.nom)+'" maxlength="40" oninput="onInput()" style="background:none;border:none;outline:none;color:var(--t1);font-family:\'Outfit\',sans-serif;font-size:13px;font-weight:600;width:100%;padding:4px 0" aria-label="Nom de la SCPI"></div><div style="display:flex;align-items:center;gap:10px;flex-shrink:0"><span class="rv ca" id="si'+i+'-cap">—</span>'+delBtn+'</div></div><div class="row"><span class="rl">Nombre de parts</span><div class="ig"><input type="number" id="si'+i+'-parts" value="'+s.parts+'" min="0" inputmode="numeric" oninput="onInput()"><span class="iu">parts</span></div></div><div class="row"><span class="rl">Prix de la part</span><div class="ig"><input type="number" id="si'+i+'-prix" value="'+s.prix+'" min="0" step="0.5" inputmode="decimal" oninput="onInput()"><span class="iu">€</span></div></div><div class="row"><span class="rl">Rendement DVM</span><div class="ig"><input type="number" id="si'+i+'-rend" value="'+s.rend+'" min="0" step="0.01" inputmode="decimal" oninput="onInput()"><span class="iu">%</span></div></div>';
+    c.appendChild(d);
+  });
+}
+function addScpi(){
+  if(S.scpi.length>=20){showToast('Limite de 20 SCPI atteinte');return;}
+  readInputs();
+  const n=S.scpi.length+1;
+  S.scpi.push({nom:'Nouvelle SCPI '+n,parts:0,prix:200,rend:6.0});
+  saveState();
+  markUnsaved();
+  buildScpiInputs();
+  updateScpiInputCaps();
+  compute();
+  showToast('✓ SCPI ajoutée');
+}
+// ═══════════════════════════════════════════
+// MODAL DE CONFIRMATION CUSTOM
+// (remplace confirm() natif, peu fiable en PWA standalone iOS)
+// ═══════════════════════════════════════════
+let _confirmCallback=null;
+function showConfirm(msg,onOk){
+  const ov=$('confirm-overlay'),m=$('confirm-msg');
+  if(!ov||!m)return;
+  m.textContent=msg;
+  ov.style.display='flex';
+  _confirmCallback=onOk;
+}
+function confirmOk(){
+  const ov=$('confirm-overlay');
+  if(ov)ov.style.display='none';
+  if(_confirmCallback)_confirmCallback();
+  _confirmCallback=null;
+}
+function confirmCancel(){
+  const ov=$('confirm-overlay');
+  if(ov)ov.style.display='none';
+  _confirmCallback=null;
+}
+
+function removeScpi(i){
+  if(S.scpi.length<=1)return;
+  readInputs();
+  const nom=S.scpi[i].nom;
+  showConfirm('Supprimer "'+nom+'" ? Cette action est irréversible.',()=>{
+    S.scpi.splice(i,1);
+    saveState();
+    markUnsaved();
+    const c=$('scpi-inputs');if(c)c.innerHTML='';
+    buildScpiInputs();
+    updateScpiInputCaps();
+    compute();
+    showToast('✓ SCPI supprimée');
+  });
+}
+function updateScpiInputCaps(){S.scpi.forEach((s,i)=>setEl('si'+i+'-cap',EUR(s.parts*s.prix)));}
+const TABS=['dash','scpi','credit','reglages'];
+function nav(name){TABS.forEach(t=>{$('p-'+t)?.classList.toggle('active',t===name);const tb=$('tb-'+t);if(tb){tb.classList.toggle('on',t===name);tb.setAttribute('aria-selected',t===name?'true':'false');}});$('content')?.scrollTo({top:0,behavior:'instant'});if(name==='reglages'){buildScpiInputs();updateScpiInputCaps();}}
+let _deb;
+function onInput(){readInputs();saveState();markUnsaved();clearTimeout(_deb);_deb=setTimeout(()=>{compute();updateScpiInputCaps();},100);}
+let _tt;
+function showToast(msg){const el=$('toast-el');if(!el)return;el.textContent=msg;el.classList.add('on');clearTimeout(_tt);_tt=setTimeout(()=>el.classList.remove('on'),1500);}
+function syncInputs(){const map={obj:'i-obj',cible:'i-cible',apport:'i-apport',tmi:'i-tmi',capc:'i-capc',taux:'i-taux',mens:'i-mens',duree:'i-duree',total:'i-total',pfr:'i-pfr',remb:'i-remb'};Object.entries(map).forEach(([k,id])=>{const el=$(id);if(el&&S[k]!==undefined)el.value=S[k];});}
+window.addEventListener('DOMContentLoaded',()=>{loadState();syncInputs();$('hdr-dt').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});compute();markSaved();});
+</script>
+</body>
+</html>
